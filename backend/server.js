@@ -1,0 +1,21 @@
+const express = require("express");
+const cors = require("cors");
+require("dotenv").config();
+const connectDB = require("./config/db");
+
+const app = express();
+connectDB();
+
+app.use(express.json());
+app.use(cors());
+
+// Attach routes BEFORE listen
+app.use("/api/auth", require("./routes/auth"));
+app.use("/api/complaints", require("./routes/complaints"));
+
+app.get("/", (req, res) => {
+  res.send("Peureum Backend Running 🌿");
+});
+
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
